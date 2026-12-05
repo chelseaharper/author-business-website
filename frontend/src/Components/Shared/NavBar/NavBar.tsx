@@ -29,6 +29,12 @@ export const NavBar = () => {
                         <li>
                             <Link to="/kickstarter">Kickstarters</Link>
                         </li>
+                        {/* <li>
+                            <Link to="/blog">Blog</Link>
+                        </li> */}
+                        {/* <li>
+                            <Link to="/services">Writer Services</Link>
+                        </li> */}
                     </ul>
                 </div>
             </StyledNavBar>

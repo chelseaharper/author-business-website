@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { useBookGenre } from './BookGenreContext';
 
 function Homepage({books} : {books: {id: string, title: string, coverImage: string}[]}) {
-    const { genre, setGenre } = useBookGenre();
+  const { genre } = useBookGenre();
 
     if (!genre) {
         return null; // Landing page should be shown at router level
@@ -20,6 +20,7 @@ function Homepage({books} : {books: {id: string, title: string, coverImage: stri
     <div className="homepage-layout">
 
         <aside className="homepage-sidebar">
+          {/* Temporarily hidden while this branch is focused on the Romantasy view.
           <div className="sidebar-card genre-selector">
             <p className="genre-label">Currently viewing: <strong>{isRomantasy ? 'Romantasy' : 'Epic Fantasy'}</strong></p>
             <div className="genre-buttons">
@@ -27,6 +28,7 @@ function Homepage({books} : {books: {id: string, title: string, coverImage: stri
               {isRomantasy && <button onClick={() => setGenre('epic-fantasy')} className="genre-switch-button">Switch to Epic Fantasy</button>}
             </div>
           </div>
+          */}
 
           <div className="sidebar-card">
             <NewsletterForm></NewsletterForm>
@@ -49,15 +51,15 @@ function Homepage({books} : {books: {id: string, title: string, coverImage: stri
                 <ProgressWidget
                     projectTitle='On Cursed Wings'
                     drafting={100}
-                    selfEdit={50}
-                    proEdit={0}
-                    releasePrep={0}
+                    selfEdit={100}
+                    proEdit={90}
+                    releasePrep={25}
                 />
 
                 <ProgressWidget
                     projectTitle='On Withered Strings'
-                    drafting={75}
-                    selfEdit={0}
+                    drafting={100}
+                    selfEdit={21}
                     proEdit={0}
                     releasePrep={0}
                 />
@@ -143,6 +145,11 @@ function Homepage({books} : {books: {id: string, title: string, coverImage: stri
               </>
             )}
           </div>
+
+          {/* <div className="main-card">
+            <h2>Upcoming Appearances</h2>
+            <p>No Current Events</p>
+          </div> */}
 
           <div className="main-card">
             <h2>News & Updates</h2>

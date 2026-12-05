@@ -10,11 +10,7 @@ interface BookGenreContextType {
 const BookGenreContext = createContext<BookGenreContextType | undefined>(undefined);
 
 export function BookGenreProvider({ children }: { children: React.ReactNode }) {
-  const [genre, setGenreState] = useState<BookGenre>(() => {
-    // Initialize from localStorage if available
-    const stored = localStorage.getItem('bookGenre');
-    return (stored as BookGenre) || null;
-  });
+  const [genre, setGenreState] = useState<BookGenre>('romantasy');
 
   // Persist genre selection to localStorage
   const setGenre = (newGenre: BookGenre) => {
