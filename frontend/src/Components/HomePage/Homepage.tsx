@@ -144,11 +144,6 @@ function Homepage({books} : {books: {id: string, title: string, coverImage: stri
             )}
           </div>
 
-          {/* <div className="main-card">
-            <h2>Upcoming Appearances</h2>
-            <p>No Current Events</p>
-          </div> */}
-
           <div className="main-card">
             <h2>News & Updates</h2>
             {isRomantasy && (
