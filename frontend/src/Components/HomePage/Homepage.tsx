@@ -4,6 +4,16 @@ import NewsletterForm from './NewsletterForm';
 import ProgressWidget from './ProgressWidget';
 import { Link } from 'react-router-dom';
 import { useBookGenre } from './BookGenreContext';
+import type { ReactNode } from 'react';
+
+function NewsUpdateCard({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <article className="news-update-card">
+      <h3>{title}</h3>
+      <div className="news-update-card-content">{children}</div>
+    </article>
+  );
+}
 
 function Homepage({books} : {books: {id: string, title: string, coverImage: string}[]}) {
   const { genre } = useBookGenre();
@@ -75,7 +85,10 @@ function Homepage({books} : {books: {id: string, title: string, coverImage: stri
           <div className="sidebar-card">
             <h2>Recent Reads</h2>
             {isRomantasy && (
-              <p>Currently I'm reading romantic tales that capture the essence of love intertwined with adventure and magic.</p>
+              <p>Recent reads have been <em>The Hurricane Wars</em> by Thea Guanzon 
+              and <em>Reign & Ruin</em> by J. D. Evans. <em>The Hurricane Wars</em> was a really 
+              fun read. I'm still working my way through <em>Reign & Ruin</em>, but it's certainly 
+              holding it's own so far as well.</p>
             )}
             {!isRomantasy && (
               <p>Currently I'm reading Martin's <em>A Game of Thrones</em> for the first time...
@@ -98,14 +111,21 @@ function Homepage({books} : {books: {id: string, title: string, coverImage: stri
                       className="release-image" 
                   />
                   <div className="release-text">
-                    <p>Look out for the upcoming release of <em>On Curséd Wings</em>, a reimagining of
-                    Villanueve's original Beauty and the Beast tale with a cursed forest reminiscent of
-                    Naomi Novik's Uprooted.
+                    <p>Look out for the upcoming release of <em>On Curséd Wings</em>, a gothic reimagining of
+                    Gabrielle-Suzanne de Villeneuve's original Beauty and the Beast tale with a cursed 
+                    forest reminiscent of Naomi Novik's Uprooted.
                     </p>
                     <p>
-                      This romantasy weaves together themes of love, magic, and self-discovery in a 
-                      world where beauty masks darkness and true connection transcends curses.
+                      The Ravechi Wood is no place for a family, and certainly no place for young love. But
+                      Annelise Quintaire has known no other life. Her family moved to the small village in the 
+                      center of these cursed woods when she was only a young girl. And who couldn't love the 
+                      vibrance of the magic swirling around her home?
                     </p>
+                    <p>
+                      Something more than twisted trees lives in these woods, however, and Annelise may not 
+                      be able to hide from the creature that stalks her nightmares. She may not even want to.
+                    </p>
+                    <p><strong>Releasing March of 2027!</strong></p>
                   </div>
                 </div>
               </>
@@ -154,12 +174,32 @@ function Homepage({books} : {books: {id: string, title: string, coverImage: stri
           <div className="main-card">
             <h2>News & Updates</h2>
             {isRomantasy && (
+              <>
+              <NewsUpdateCard title="What Promise Hides coming soon!">
               <p>
-                Exciting developments are underway for the romantasy collection! Keep an eye on this space
-                for upcoming release announcements, exclusive previews, and special content for our romantasy readers.
+                <em>On Cursed Wings</em>, book one of my new series, is currently in the final stages of 
+                professional editing and will be released in March of 2027! This gothic fairy tale 
+                reimagining of Gabrielle-Suzanne de Villeneuve's original Beauty and the Beast is 
+                Naomi Novik's Uprooted meets Beauty and the Beast before Disney made it about 
+                stockholm syndrome.
               </p>
+              <p>
+                The second book in the series, <em>On Withered Strings</em>, is almost ready for beta
+                readers, which is the last step before professional editing. By the 
+                time <em>On Cursed Wings</em> releases, book 2 will be ready to go and 
+                book 3 will be entering it's own beta rounds.
+              </p>
+              </NewsUpdateCard>
+              <NewsUpdateCard title="Artifice of Power Saga Updates">
+                  <p>Unfortunately, the sequel to my debut novel, <em>Wake of the Phoenix</em>, is indefinitely 
+                    delayed due to creative and production issues. I don't have a timeline for the next 
+                    release but will keep readers updated when there is concrete information to share.
+                  </p>
+                </NewsUpdateCard>
+              </>
             )}
             {!isRomantasy && (
+              <NewsUpdateCard title="Artifice of Power Saga Updates">
               <p>
                 The Kickstarter for the limited edition of <em>Wake of the Phoenix</em>, a hardback with
                 foil embossed dust jacket featuring the last release of the original cover,
@@ -169,6 +209,7 @@ function Homepage({books} : {books: {id: string, title: string, coverImage: stri
                 missed this Kickstarter and are looking for another shot, keep an eye on our 
                 <Link to="/kickstarter"> Kickstarters page</Link> for updates and upcoming campaigns.
               </p>
+              </NewsUpdateCard>
             )}
           </div>
         </main>

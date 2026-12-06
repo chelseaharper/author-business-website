@@ -48,6 +48,30 @@
   color: antiquewhite;
 }
 
+.news-update-card {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 1px solid #3e3832;
+  border-left: 3px solid rgba(213, 185, 120, 0.75);
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+.news-update-card h3 {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(213, 185, 120, 0.45);
+  color: blanchedalmond;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.news-update-card-content p:last-child {
+  margin-bottom: 0;
+}
+
 .homepage-sidebar h2,
 .main-card h2 {
   margin-top: 0;

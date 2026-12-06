@@ -136,7 +136,7 @@ function WhatPromiseHidesBook() {
                 is not at all what she expected. He might even be the answer to a yearning she never 
                 acknowledged. If the cursed wood doesn't take them both.
             </p>
-            <p>Now, the fate of her village and her heart may rest... On Cursèd Wings.
+            <p>Now, the fate of her village and her heart may rest... <em>On Cursèd Wings</em>.
             </p>
             <p><strong>Coming soon!</strong></p>
         </BookListing>
@@ -178,7 +178,7 @@ useEffect(()=> {
 
     const romantasySection = (
         <section className='series-section' key='romantasy'>
-            <h2 className='book-section-heading romantasy-section-heading'>Fairy Tale Retellings</h2>
+            <h2 className='book-section-heading romantasy-section-heading'>Cursed and Spicy Fairy Tales</h2>
             <SeriesDisclosure
                 title='What Promise Hides'
                 expanded={expandedSeries.whatPromiseHides}
@@ -191,7 +191,7 @@ useEffect(()=> {
 
     const epicFantasySection = (
         <section className='series-section' key='epic-fantasy'>
-            <h2 className='book-section-heading epic-fantasy-section-heading'>Epic Fantasy</h2>
+            <h2 className='book-section-heading epic-fantasy-section-heading'>Political Epic Fantasy</h2>
             <SeriesDisclosure
                 title='Artifice of Power Saga'
                 expanded={expandedSeries.artifice}
