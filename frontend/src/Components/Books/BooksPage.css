@@ -50,3 +50,53 @@ h2, h3 {
   .purchase-link:hover {
     background-color: #0056b3;
   }
+
+  .book-section-heading {
+    box-sizing: border-box;
+    width: min(75%, 900px);
+    margin: 2rem auto 1.5rem;
+    padding: 1rem 1.5rem;
+    border: 2px solid;
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    letter-spacing: 0.04em;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3), inset 0 0 0 4px rgba(255, 255, 255, 0.08);
+  }
+
+  .series-title {
+    width: fit-content;
+    max-width: 90%;
+    margin: 1.5rem auto;
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(213, 185, 120, 0.55);
+  }
+
+  .series-title:focus-visible {
+    outline: 2px solid #d5b978;
+    outline-offset: 3px;
+  }
+
+  .romantasy-section-heading {
+    color: #f0d7d2;
+    background: linear-gradient(125deg, #5b2635, #743846 52%, #4a202d);
+    border-color: #d5b978;
+    outline: 1px solid rgba(213, 185, 120, 0.55);
+    outline-offset: 4px;
+  }
+
+  .epic-fantasy-section-heading {
+    color: #29231a;
+    background: linear-gradient(135deg, #d0c2a5, #b9a985 55%, #c9b894);
+    border-color: #786443;
+    outline: 1px solid rgba(208, 194, 165, 0.75);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 700px) {
+    .book-section-heading {
+      width: 92%;
+      padding: 0.85rem 1rem;
+      font-size: 1.2rem;
+    }
+  }
