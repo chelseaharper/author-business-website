@@ -1,6 +1,6 @@
 import styles from './Navbar.module.css';
 import styled from 'styled-components';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 
 const StyledNavBar = styled.nav`
@@ -16,10 +16,13 @@ margin-right: auto;
 
 export const NavBar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const { pathname } = useLocation();
 
     return (
             <StyledNavBar className={styles.navbar}>
-                <Link className={styles.title} to="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
+                {pathname !== '/' && (
+                    <Link className={styles.title} to="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
+                )}
                 <button
                     className={styles.menuBtn}
                     type="button"

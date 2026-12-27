@@ -23,6 +23,73 @@ function Homepage({books} : {books: {id: string, title: string, coverImage: stri
     }
 
     const isRomantasy = genre === 'romantasy';
+    const renderReleaseContent = () => (
+      <>
+        {isRomantasy && (
+          <>
+            <h2><em>On Cursed Wings</em> - Upcoming Release!</h2>
+            <div className="release-columns">
+              <img
+                src="/Images/On Cursed Wings eBook.jpg"
+                alt="Cover for On Cursed Wings"
+                className="release-image"
+              />
+              <div className="release-text">
+                <p>Look out for the upcoming release of <em>On Curséd Wings</em>, a gothic reimagining of
+                Gabrielle-Suzanne de Villeneuve's original Beauty and the Beast tale with a cursed
+                forest reminiscent of Naomi Novik's Uprooted.
+                </p>
+                <p>
+                  The Ravechi Wood is no place for a family, and certainly no place for young love. But
+                  Annelise Quintaire has known no other life. Her family moved to the small village in the
+                  center of these cursed woods when she was only a young girl. And who couldn't love the
+                  vibrance of the magic swirling around her home?
+                </p>
+                <p>
+                  Something more than twisted trees lives in these woods, however, and Annelise may not
+                  be able to hide from the creature that stalks her nightmares. She may not even want to.
+                </p>
+                <p><strong>Releasing March of 2027!</strong></p>
+              </div>
+            </div>
+          </>
+        )}
+        {!isRomantasy && (
+          <>
+            <h2><em>Wake of the Phoenix</em> extended edition release!</h2>
+            <div className="release-columns">
+              <img
+                src="/Images/Wake of the Phoenix eBook.jpg"
+                alt="Cover for Wake of the Phoenix"
+                className="release-image"
+              />
+              <div className="release-text">
+                <p>A new, extended version of the first book in the Artifice of Power Saga,
+                    <em>Wake of the Phoenix</em>, was released via Kickstarter in April of 2026.
+                    This new edition features:
+                </p>
+                <ul>
+                    <li>New, Updated Cover!</li>
+                    <li>Additional Chapters!</li>
+                    <li>A brand new epilogue!</li>
+                </ul>
+                <p>
+                    The rebellion is over, but for the war hero prince of Sentar Province,
+                    the troubles are just beginning. Caught between his duty to his people
+                    and his duty to the omnicient prophet he met--and learned to love--while
+                    fighting for justice against his corrupt leaders, he's the most powerful pawn
+                    the Laisian empire has ever seen. The thief whose very presence derails his
+                    lover's plans wants nothing to do with either of them. But when did the poor
+                    ever get what<em> they </em> want? Together, they might find a way to heal
+                    the damage done by a brutal tyrant already dead. Or they might tear this
+                    province apart.
+                </p>
+              </div>
+            </div>
+          </>
+        )}
+      </>
+    );
 
     return(
         <>
@@ -43,6 +110,12 @@ function Homepage({books} : {books: {id: string, title: string, coverImage: stri
           <div className="sidebar-card">
             <NewsletterForm></NewsletterForm>
           </div>
+
+          {isRomantasy && (
+            <div className="main-card homepage-mobile-release">
+              {renderReleaseContent()}
+            </div>
+          )}
 
           <div className="sidebar-card">
             <h2>Current Project</h2>
@@ -100,70 +173,8 @@ function Homepage({books} : {books: {id: string, title: string, coverImage: stri
         </aside>
 
         <main className="homepage-main">
-          <div className="main-card">
-            {isRomantasy && (
-              <>
-                <h2><em>On Cursed Wings</em> - Upcoming Release!</h2>
-                <div className="release-columns">
-                  <img 
-                      src="/Images/On Cursed Wings eBook.jpg" 
-                      alt="Cover for On Cursed Wings" 
-                      className="release-image" 
-                  />
-                  <div className="release-text">
-                    <p>Look out for the upcoming release of <em>On Curséd Wings</em>, a gothic reimagining of
-                    Gabrielle-Suzanne de Villeneuve's original Beauty and the Beast tale with a cursed 
-                    forest reminiscent of Naomi Novik's Uprooted.
-                    </p>
-                    <p>
-                      The Ravechi Wood is no place for a family, and certainly no place for young love. But
-                      Annelise Quintaire has known no other life. Her family moved to the small village in the 
-                      center of these cursed woods when she was only a young girl. And who couldn't love the 
-                      vibrance of the magic swirling around her home?
-                    </p>
-                    <p>
-                      Something more than twisted trees lives in these woods, however, and Annelise may not 
-                      be able to hide from the creature that stalks her nightmares. She may not even want to.
-                    </p>
-                    <p><strong>Releasing March of 2027!</strong></p>
-                  </div>
-                </div>
-              </>
-            )}
-            {!isRomantasy && (
-              <>
-                <h2><em>Wake of the Phoenix</em> extended edition release!</h2>
-                <div className="release-columns">
-                  <img 
-                      src="/Images/Wake of the Phoenix eBook.jpg" 
-                      alt="Cover for Wake of the Phoenix" 
-                      className="release-image" 
-                  />
-                  <div className="release-text">
-                    <p>A new, extended version of the first book in the Artifice of Power Saga,
-                        <em>Wake of the Phoenix</em>, was released via Kickstarter in April of 2026.
-                        This new edition features:
-                    </p>
-                    <ul>
-                        <li>New, Updated Cover!</li>
-                        <li>Additional Chapters!</li>
-                        <li>A brand new epilogue!</li>
-                    </ul>
-                    <p>
-                        The rebellion is over, but for the war hero prince of Sentar Province,
-                        the troubles are just beginning. Caught between his duty to his people
-                        and his duty to the omnicient prophet he met--and learned to love--while
-                        fighting for justice against his corrupt leaders, he's the most powerful pawn
-                        the Laisian empire has ever seen. The thief whose very presence derails his
-                        lover's plans wants nothing to do with either of them. But when did the poor
-                        ever get what<em> they </em> want? Together, they might find a way to heal
-                        the damage done by a brutal tyrant already dead. Or they might tear this
-                        province apart.
-                    </p>
-                  </div>
-                </div>
-              </>
-            )}
+          <div className={`main-card${isRomantasy ? ' romantasy-release-desktop' : ''}`}>
+            {renderReleaseContent()}
           </div>
 
           {/* <div className="main-card">
