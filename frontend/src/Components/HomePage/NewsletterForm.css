@@ -1,6 +1,7 @@
 .newsletter-form {
   width: 100%;
   min-width: 0;
+  box-sizing: border-box;
 }
 
 .newsletter-form .ml-embedded {
@@ -8,4 +9,10 @@
   max-width: 100%;
   margin: 0 auto;
   background: transparent;
+  box-sizing: border-box;
+}
+
+.newsletter-form .ml-embedded * {
+  max-width: 100%;
+  box-sizing: border-box;
 }

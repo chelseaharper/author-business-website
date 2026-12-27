@@ -21,10 +21,16 @@
     display: flex;
 }
 
+.menuBtn {
+    display: none;
+}
+
 .menuItems {
     display: flex;
     gap: 47px;
     list-style: none; 
+    margin: 0;
+    padding: 0;
 }
 
 .menuItems a {
@@ -33,36 +39,80 @@
     text-decoration: none;
 }
 
-@media screen and (max-width: 830pm) {
+@media screen and (max-width: 830px) {
     .navbar {
-        flex-direction: column;
-        align-items: flex-start;
+        padding-top: 24px;
     }
 
     .menu {
         position: absolute;
+        top: 100%;
         right: 0;
-        margin-right: 10%;
         flex-direction: column;
         align-items: flex-end;
-        gap: 11px;
         z-index: 3;
     }
 
     .menuBtn {
         display: block;
+        position: relative;
+        width: 44px;
+        height: 44px;
+        padding: 10px;
+        border: 0;
+        background: transparent;
+        color: var(--color-text);
         cursor: pointer;
+    }
+
+    .menuBtn:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    .menuIcon,
+    .menuIcon::before,
+    .menuIcon::after {
+        position: absolute;
+        left: 10px;
+        width: 24px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        content: '';
+    }
+
+    .menuIcon {
+        top: 21px;
+    }
+
+    .menuIcon::before {
+        left: 0;
+        top: -7px;
+    }
+
+    .menuIcon::after {
+        left: 0;
+        top: 7px;
     }
 
     .menuItems {
         display: none;
         flex-direction: column;
-        align-items: center;
-        gap: 13px;
+        align-items: flex-end;
+        gap: 16px;
         border-radius: 10px;
-        background: rgb(25, 55, 109);
-        background: linear-gradient(0deg, rgba(25, 55, 109, 0.2) 0%, rgba(25, 55, 109, 1) 100%);
+        background: var(--color-secondary);
+        border: 1px solid var(--color-primary);
         padding: 24px 33px;
-        box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.25);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .menuItemsOpen {
+        display: flex;
+    }
+
+    .menuItems a {
+        font-size: 20px;
     }
 }

@@ -14,7 +14,7 @@ interface BookListingProps {
 
 function BookListing({ id, image, imageAlt, title, purchaseUrl, children }: BookListingProps) {
     return (
-        <div id={id} className='book-container'>
+        <div id={id} className={`book-container${purchaseUrl ? ' has-purchase-link' : ''}`}>
             <div className='bookimage'>
                 <img src={image} alt={imageAlt} />
             </div>
