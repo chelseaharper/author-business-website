@@ -95,8 +95,65 @@ h2, h3 {
 
   @media (max-width: 700px) {
     .book-section-heading {
-      width: 92%;
+      box-sizing: border-box;
+      width: calc(100% - 24px);
       padding: 0.85rem 1rem;
       font-size: 1.2rem;
+    }
+  }
+
+  @media (max-width: 830px) {
+    .book-container {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      width: calc(100% - 24px);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      gap: 1rem;
+    }
+
+    .book-container.has-purchase-link {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: center;
+    }
+
+    .bookimage {
+      grid-column: 1;
+      min-width: 0;
+    }
+
+    .bookimage img {
+      display: block;
+      width: 100%;
+      max-width: 233px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .booktext {
+      grid-column: 1 / -1;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .booktext h2,
+    .booktext h3,
+    .booktext p {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .purchase-link {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: start;
+      max-width: 100%;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0.5rem;
+      text-align: center;
+      overflow-wrap: anywhere;
     }
   }
