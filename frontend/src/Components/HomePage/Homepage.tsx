@@ -135,8 +135,8 @@ function Homepage({books} : {books: {id: string, title: string, coverImage: stri
                     projectTitle='On Cursed Wings'
                     drafting={100}
                     selfEdit={100}
-                    proEdit={90}
-                    releasePrep={25}
+                    proEdit={100}
+                    releasePrep={75}
                 />
 
                 <ProgressWidget
